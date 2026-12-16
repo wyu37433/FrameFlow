@@ -1,0 +1,203 @@
+.dc:not([hidden]) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.dc-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 4px 2px 20px;
+}
+.dc-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 20px;
+}
+.dc-modes button {
+  gap: 7px;
+  border: 1px solid #ffffff16;
+  font-size: 13px;
+  border-radius: 10px;
+  flex: auto;
+  color: #bac4c5;
+  padding: 10px;
+}
+.dc-modes button[aria-pressed="true"] {
+  color: var(--mint);
+  border-color: #83e9ca5c;
+  background: #19322c;
+}
+.dc-form,
+.dc-result {
+  padding: 18px;
+  background: #1b2023;
+  border: 1px solid #ffffff1c;
+  border-radius: 14px;
+  min-width: 0;
+}
+.dc-line,
+.dc-line strong,
+.dc-tip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dc-line {
+  justify-content: space-between;
+  font-size: 14px;
+}
+.dc-line strong svg,
+.dc-tip svg {
+  color: var(--mint);
+}
+.dc-line button {
+  font-size: 13px;
+  min-height: 34px;
+}
+.dc-line small,
+.dc-tip,
+.dc-result p {
+  font-size: 13px;
+  color: #9eabae;
+  line-height: 1.6;
+}
+.dc .dc-form textarea {
+  width: 100%;
+  min-height: 158px;
+  margin: 14px 0;
+  line-height: 1.75;
+  font-size: 15px;
+  resize: vertical;
+  padding: 14px;
+  background: #101415;
+}
+.dc-options label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  margin: 0;
+  white-space: nowrap;
+}
+.dc-options select {
+  width: 180px;
+  max-width: 100%;
+  padding: 8px;
+  font-size: 13px;
+}
+.dc-tip {
+  margin-top: 16px;
+  flex-wrap: nowrap;
+  padding: 12px 15px;
+  border-radius: 9px;
+  background: #182724;
+  color: #b0cdc5;
+}
+.dc-tip svg {
+  flex-shrink: 0;
+}
+.dc-result {
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+.dc-result p {
+  margin: 6px 0 0;
+}
+.dc-text,
+.dc-results {
+  padding: 12px 0;
+  margin-bottom: 8px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  user-select: text;
+  font-size: 14px;
+}
+.dc-results > div {
+  border-top: 1px solid #ffffff12;
+  padding: 10px 0;
+}
+.dc-results p {
+  color: #d6dddd;
+}
+.dc-media {
+  display: flex;
+  justify-content: center;
+  background: #0c1011;
+  border-radius: 9px;
+  margin: 14px 0;
+}
+.dc-media video,
+.dc-media img {
+  max-width: 100%;
+  max-height: 290px;
+  object-fit: contain;
+}
+.db-main .db-tabs {
+  gap: 4px;
+}
+.db-main .db-tabs button {
+  padding: 0 10px;
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .dc-scroll {
+    overflow: visible;
+  }
+  .db-main .db-tabs {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .db-main .db-tabs button {
+    font-size: 12px;
+    padding: 0 5px;
+  }
+  .dc-modes {
+    padding-bottom: 10px;
+  }
+  .dc-modes button {
+    font-size: 12px;
+    padding: 8px;
+    gap: 4px;
+  }
+  .dc-form,
+  .dc-result {
+    padding: 12px;
+  }
+  .dc-options label {
+    width: 100%;
+  }
+  .dc-options select {
+    flex: 1;
+  }
+  .dc .dc-form textarea {
+    min-height: 116px;
+  }
+}
+.db-panel .dc-toggle {
+  display: none;
+}
+.db-panel .dc-options select {
+  width: 205px;
+}
+@media (max-width: 700px) {
+  .db-panel .dc-toggle {
+    display: inline-flex;
+    color: var(--mint);
+    font-size: 12px;
+    padding: 0 6px;
+  }
+  .db-panel .dc-compact {
+    padding: 6px 12px;
+  }
+  .db-panel .dc-compact > :not(:first-child) {
+    display: none;
+  }
+  .dc-result {
+    scroll-margin-bottom: 75px;
+  }
+}

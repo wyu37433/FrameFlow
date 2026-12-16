@@ -1,0 +1,266 @@
+button.ff-speaker {
+  color: #c0c8cd;
+  padding: 0;
+  width: 36px;
+  flex: none;
+}
+.ff-audio {
+  margin: 12px 0;
+  background: #121518;
+  padding: 10px 16px 15px;
+  border-radius: 14px;
+  border: 1px solid #2a3034;
+}
+.ff-audio .ff-speaker {
+  color: var(--mint);
+  margin-left: -7px;
+}
+.ff-audio .row {
+  gap: 6px;
+}
+.ff-audio strong {
+  font-size: 15px;
+}
+.ff-audio button.ff-listen {
+  font-size: 13px;
+  color: var(--mint);
+  padding: 0 6px;
+}
+.ff-audio input[type="range"] {
+  padding: 0;
+  accent-color: var(--mint);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  height: 32px;
+  margin: 0;
+}
+.ff-audio input:focus-visible {
+  outline: 2px solid var(--mint);
+}
+.ff-audio output {
+  text-align: right;
+  min-width: 42px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.ff-audio small {
+  font-size: 13px;
+  display: block;
+  color: #b4bdc6;
+  line-height: 1.6;
+}
+.ff-modes {
+  display: flex;
+  background: #0a0c0e;
+  border-radius: 10px;
+  padding: 3px;
+  margin: 9px 0 12px;
+}
+.ff-modes button {
+  flex: 1;
+  font-size: 14px;
+  color: #b6bfc7;
+}
+.ff-modes [aria-pressed="true"] {
+  background: #263c38;
+  color: var(--mint);
+}
+.ff-opening button.ff-intro-audio {
+  left: max(24px, env(safe-area-inset-left));
+  right: auto;
+}
+@media (max-width: 740px) {
+  header button.ff-speaker {
+    width: 30px;
+  }
+  header .project strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+.ff-samples {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.ff-samples button {
+  min-width: 0;
+  padding: 0;
+  gap: 4px;
+  font-size: 13px;
+  color: #c7d1d4;
+  background: #1c2225;
+  border-radius: 8px;
+}
+.ff-samples button:hover:enabled {
+  color: var(--mint);
+  background: #263c38;
+}
+.ff-audio .ff-modes button {
+  padding: 0 4px;
+}
+@media (max-width: 400px) {
+  .ff-audio {
+    padding-inline: 10px;
+    min-width: 0;
+  }
+  .ff-audio .ff-modes button {
+    font-size: 12px;
+  }
+  .ff-samples button {
+    gap: 2px;
+    font-size: 12px;
+  }
+}
+.ff-motion-row label {
+  font-size: 13px;
+  color: #c0c8cd;
+  white-space: nowrap;
+}
+.ff-motion-row input {
+  flex: 1;
+  min-width: 0;
+}
+.ff-audio .ff-light {
+  font-size: 13px;
+  height: 30px;
+  padding: 0 6px;
+  gap: 6px;
+  margin: 4px 0;
+}
+.ff-light[aria-pressed="true"] {
+  color: var(--mint);
+}
+.ff-pointer-light {
+  position: fixed !important;
+  z-index: 1102;
+  pointer-events: none !important;
+  user-select: none;
+  width: 0;
+  height: 0;
+  transform-origin: center;
+}
+.ff-afterglow {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a6baff8c,
+    #91e6cebb,
+    transparent
+  );
+  box-shadow: 0 0 10px 1px #74e3d547;
+  translate: -50% -50%;
+  rotate: var(--angle);
+  animation: ff-cool 190ms ease-out both;
+}
+.ff-particles i {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  translate: -50% -50%;
+  color: #9efae0;
+  background: currentColor;
+  pointer-events: none;
+  box-shadow: 0 0 4px currentColor;
+  animation: ff-particle-flight 400ms cubic-bezier(0.16, 0.62, 0.37, 1) both;
+}
+.ff-particles i:nth-child(3n + 1) {
+  color: #b3c6ff;
+}
+.ff-particles i:nth-child(4n) {
+  color: #fff3d4;
+}
+@keyframes ff-particle-flight {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  32% {
+    transform: translate(calc(var(--dx) * 0.66), calc(var(--dy) * 0.66))
+      scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), calc(var(--dy) + 4px)) scale(0.16);
+    opacity: 0;
+  }
+}
+@keyframes ff-cool {
+  from {
+    opacity: 0.85;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.55 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ff-pointer-light {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .ff-samples button {
+    font-size: 12px;
+    gap: 2px;
+  }
+  .ff-samples button svg {
+    width: 10px;
+  }
+}
+/* Expose each option to pointer events where the platform supports DOM pickers. */
+@supports (appearance: base-select) {
+  @media (hover: hover) and (pointer: fine) {
+    select:not([multiple]),
+    select:not([multiple])::picker(select) {
+      appearance: base-select;
+    }
+    select:not([multiple]) {
+      resize: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    select::picker(select) {
+      background: #14191d;
+      color: #e0e7ea;
+      border: 1px solid #364147;
+      padding: 4px;
+      border-radius: 10px;
+      box-shadow: 0 10px 28px #0006;
+      max-height: min(340px, 60vh);
+      max-width: min(480px, 95vw);
+    }
+    select option {
+      padding: 7px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+    select option:checked {
+      color: var(--mint);
+      background: #203631;
+    }
+    select option:hover:not(:disabled),
+    select option:focus-visible {
+      background: #30423f;
+      color: white;
+    }
+    select option:disabled {
+      color: #899399;
+      cursor: default;
+    }
+  }
+}

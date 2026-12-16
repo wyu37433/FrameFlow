@@ -1,0 +1,1388 @@
+.studio {
+  --accent: #99deca;
+  --fog: #ffffff86;
+  --edge: #ffffff27;
+  --rim: #ffffff37;
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #071415 0, #060f0f 15%, #000 50%);
+}
+.ff-work {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: #fafafa;
+  font:
+    12px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  user-select: none;
+}
+.ff-work :where(button) {
+  min-height: 0;
+}
+.ff-work button {
+  font-size: 12px;
+  padding: 0 5px;
+  min-height: 24px;
+  gap: 5px;
+  font-weight: 500;
+}
+.ff-work button:not(:disabled):hover {
+  background: #ffffff10;
+  color: white;
+}
+.ff-work button:focus-visible {
+  outline: 1px solid #d0e6ff;
+  outline-offset: -1px;
+}
+.ff-work svg {
+  stroke-width: 1.9;
+}
+.ff-work strong {
+  font-weight: 560;
+  letter-spacing: 0.01em;
+}
+.ff-work .spacer {
+  min-width: 0;
+}
+.ff-banner {
+  flex: none;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  font-size: 16px;
+  gap: 8px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 22% 180% at 6% -45%, #50879c 6%, transparent 94%),
+    radial-gradient(
+      ellipse 20% 240% at 32% -125%,
+      #d9a864 5%,
+      #d3ae6f9c 54%,
+      transparent 80%
+    ),
+    radial-gradient(
+      ellipse 32% 260% at 2% 172%,
+      #98bdff 2%,
+      #6c85c4 54%,
+      transparent 88%
+    ),
+    radial-gradient(
+      ellipse 30% 170% at 31% 184%,
+      #ba7962 12%,
+      #72434e 52%,
+      transparent 90%
+    ),
+    radial-gradient(
+      ellipse 56% 280% at 95% 177%,
+      #72d0ff 8%,
+      #2b78ee 50%,
+      #063c99 71%,
+      transparent 89%
+    ),
+    linear-gradient(
+      157deg,
+      #4f739c 6%,
+      #a48c66 27%,
+      #141312 42%,
+      #03215a 65%,
+      #183d83
+    );
+}
+.ff-banner:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.19;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' width='140' height='140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h140v140H0z'/%3E%3C/svg%3E");
+}
+.ff-banner strong {
+  font-weight: 600;
+}
+.ff-star {
+  font-size: 19px;
+  transform: rotate(-19deg);
+}
+.ff-banner button:first-of-type {
+  height: 27px;
+  min-width: 124px;
+  border-radius: 19px;
+  border: 1px solid white;
+  margin-left: 30px;
+  font-size: 14px;
+  gap: 10px;
+}
+.ff-banner button:last-of-type {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+}
+.ff-head,
+.ff-views,
+.ff-grouped,
+.ff-user,
+.ff-strip,
+.ff-controls,
+.ff-compose-tools,
+.ff-launch,
+.ff-bottom,
+.ff-bottom > div,
+.ff-group,
+.ff-file,
+.ff-rowtools,
+.ff-search {
+  display: flex;
+  align-items: center;
+}
+.ff-head {
+  flex: none;
+  height: 64px;
+  padding: 0 13px 0 20px;
+  gap: 6px;
+}
+.ff-mark,
+.ff-tiny {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+}
+.ff-head .ff-mark {
+  width: 28px;
+  height: 30px;
+  padding: 0;
+}
+.ff-mark i,
+.ff-tiny:after {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 20px;
+  background: linear-gradient(
+    106deg,
+    #ff5144 1%,
+    #fd7859 25%,
+    #dbac76 49%,
+    #72e7a6 90%
+  );
+  clip-path: polygon(
+    2% 18%,
+    5% 9%,
+    16% 5%,
+    30% 9%,
+    89% 34%,
+    98% 44%,
+    98% 57%,
+    90% 65%,
+    26% 94%,
+    14% 95%,
+    5% 89%,
+    2% 79%
+  );
+  transform: rotate(2deg);
+}
+.ff-mark i {
+  filter: blur(1px);
+}
+.ff-mark:before,
+.ff-tiny:before {
+  content: "";
+  position: absolute;
+  inset: 6px 3px 1px 3px;
+  z-index: -1;
+  filter: blur(3px);
+  background: linear-gradient(125deg, #ee5f40, #ff944759 57%, transparent 64%);
+  border-radius: 50%;
+  opacity: 0.84;
+}
+.ff-head .ff-name {
+  font-size: 14px;
+  max-width: min(230px, 18vw);
+  min-width: 40px;
+}
+.ff-head .ff-name strong {
+  font-weight: 600;
+}
+.ff-views {
+  gap: 9px;
+}
+.ff-views > button,
+.ff-grouped,
+.ff-head .ff-export {
+  border: 1px solid #ffffff4a;
+  height: 28px;
+  color: #ffffff84;
+  border-radius: 10px;
+}
+.ff-views > button,
+.ff-grouped button,
+.ff-head .ff-export {
+  padding: 0 11px;
+  gap: 4px;
+  min-width: 28px;
+}
+.ff-views > button:first-child {
+  padding: 0;
+  width: 28px;
+  color: #ffffffaf;
+}
+.ff-grouped {
+  gap: 0;
+  position: relative;
+}
+.ff-grouped button {
+  padding: 0 10px;
+  height: 28px;
+  margin: -1px 0;
+}
+.ff-grouped button + button:before {
+  content: "";
+  height: 12px;
+  border-left: 1px solid #fff2;
+  position: relative;
+  left: -10px;
+  margin-right: -5px;
+}
+.ff-grouped button.on:before,
+.ff-grouped button.on + button:before {
+  opacity: 0;
+}
+.ff-views button.on {
+  background: #202127;
+  color: white;
+  border-color: #ffffff26;
+  box-shadow: 0 2px 10px #0005;
+}
+.ff-grouped button.on {
+  outline: 1px solid #ffffff1f;
+  outline-offset: -1px;
+  border-radius: 10px;
+}
+.ff-divider {
+  height: 28px;
+  width: 1px;
+  background: repeating-linear-gradient(#ffffff50 0 1px, transparent 1px 3px);
+  margin: 0 12px;
+}
+.ff-head .ff-export {
+  color: white;
+  min-width: 73px;
+  background:
+    radial-gradient(ellipse 100% 135% at -10% -15%, #99533f, transparent 65%),
+    linear-gradient(50deg, #50482f, #1d302a 43%, #202427);
+  border-color: #ffffff33;
+}
+.ff-user {
+  gap: 3px;
+}
+.ff-user button {
+  color: #dedede;
+  min-width: 25px;
+}
+.ff-user .ff-pool {
+  color: #fff;
+}
+.ff-pool small {
+  color: #f6c66e;
+  border: 1px solid #a07837;
+  border-radius: 11px;
+  padding: 0 6px;
+  font-size: 10px;
+}
+.ff-user .ff-speaker {
+  width: 26px;
+}
+.ff-user .ff-speaker svg {
+  width: 16px;
+}
+.ff-head .ff-face {
+  border-radius: 100%;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  overflow: hidden;
+  flex: none;
+}
+.ff-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ff-columns {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 6px;
+  padding: 0 13px 12px;
+  position: relative;
+}
+.ff-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border: 1px solid var(--rim);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff0d;
+  position: relative;
+}
+.ff-projects {
+  flex: 0 0 clamp(155px, 14.32vw, 212px);
+}
+.ff-strip {
+  min-height: 40px;
+  height: 40px;
+  flex: none;
+  padding: 0 9px 0 15px;
+  gap: 4px;
+  border-bottom: 1px solid #ffffff1f;
+}
+.ff-strip button {
+  color: var(--fog);
+  padding: 0;
+  width: 26px;
+  flex: none;
+}
+.ff-strip button:has(:not(svg, path)) {
+  width: auto;
+}
+.ff-strip button.on,
+.ff-strip button:focus-visible {
+  color: white;
+  background: #fff1;
+}
+.ff-strip button[aria-label="预览"],
+.ff-timeline .ff-strip button:not([aria-label]) {
+  width: auto;
+  padding: 0 7px;
+}
+.ff-projects .ff-strip {
+  padding-left: 16px;
+}
+.ff-projects .ff-strip button {
+  color: #ffffff50;
+}
+.ff-items {
+  padding: 16px 8px 12px 16px;
+  overflow: auto;
+}
+.ff-items button {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 4px 6px;
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 3px;
+}
+.ff-items strong {
+  font-weight: 450;
+}
+.ff-tiny {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: linear-gradient(100deg, #593b33, #284239);
+  flex: none;
+}
+.ff-tiny:after {
+  width: 14px;
+  height: 14px;
+  opacity: 0.24;
+}
+.ff-tiny:before {
+  opacity: 0.34;
+}
+.ff-items button.on {
+  background: #ffffff1a;
+}
+.ff-projects:not(:hover, :focus-within) .ff-extra {
+  opacity: 0;
+}
+.ff-chat-wrap {
+  width: min(var(--chat-width), calc(100vw - 695px));
+  position: relative;
+  flex: none;
+}
+.ff-chat {
+  height: 100%;
+}
+.reverse .ff-chat-wrap {
+  order: 3;
+}
+.ff-resize {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  width: 6px;
+  right: -6px;
+  z-index: 6;
+  cursor: col-resize;
+  touch-action: none;
+}
+.reverse .ff-resize {
+  right: auto;
+  left: -6px;
+}
+.ff-resize:hover,
+.ff-resize:active {
+  background: linear-gradient(
+    90deg,
+    transparent 42%,
+    #ffffff66 43% 57%,
+    transparent 58%
+  );
+}
+.chat-only .ff-chat-wrap {
+  flex: 1;
+  min-width: 0;
+}
+.chat-only .ff-compose,
+.chat-only .ff-log {
+  width: min(740px, 95%);
+  margin-inline: auto;
+}
+.ff-chat .ff-strip {
+  padding-left: 8px;
+}
+.ff-chat .ff-strip strong {
+  margin-left: 8px;
+}
+.ff-plus {
+  position: relative;
+}
+.ff-plus:after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: #54d740;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  right: 2px;
+}
+.ff-log {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  padding: 12px 15px;
+  font-size: 14px;
+  user-select: text;
+}
+.ff-quiet {
+  color: #ffffff54;
+  text-align: center;
+  font-size: 14px;
+}
+.ff-message {
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 10px 0;
+  margin: 4px 0 8px;
+}
+.ff-message.mine {
+  margin-left: auto;
+  background: #ffffff12;
+  border-radius: 14px;
+  padding: 8px 12px;
+  width: fit-content;
+  max-width: 90%;
+}
+.ff-line {
+  margin: 6px 0;
+  color: #c3c8c8;
+}
+.ff-chat .ff-action {
+  display: flex;
+  margin-top: 8px;
+  padding: 4px 12px;
+  background: #ffffff1a;
+  border: 1px solid #ffffff22;
+}
+.ff-chat .ff-up {
+  flex: none;
+  background: #ffffff10;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  align-self: flex-end;
+  margin: 8px 27px 15px;
+}
+.ff-compose {
+  position: relative;
+  background: #232323;
+  height: 127px;
+  flex: none;
+  border: 1px solid #383838;
+  border-radius: 16px;
+  margin: 0 12px 12px;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+}
+.ff-compose textarea {
+  border: 0;
+  resize: none;
+  outline: 0;
+  background: none;
+  padding: 0;
+  flex: 1;
+  min-height: 0;
+  font:
+    14px/20px -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    sans-serif;
+  letter-spacing: 0.1px;
+}
+.ff-compose textarea::placeholder {
+  color: #ffffff84;
+}
+.ff-compose:focus-within {
+  border-color: #63686a;
+}
+.ff-compose-tools {
+  gap: 5px;
+}
+.ff-compose-tools button {
+  padding: 0 3px;
+  font-weight: 400;
+}
+.ff-compose-tools .ff-send {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #000;
+  background:
+    radial-gradient(circle at 10% 10%, #ff6563, transparent 62%),
+    radial-gradient(circle at 0% 75%, #84e1aa, transparent 57%), #e0ebff;
+}
+.ff-compose-tools button.ff-send:hover {
+  color: #000;
+  filter: brightness(1.1);
+}
+.ff-send svg {
+  stroke-width: 2.6;
+}
+.ff-files {
+  flex: 1;
+  flex-direction: row;
+  background: #ffffff09;
+}
+.ff-filezone {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+}
+.ff-rail {
+  width: 40px;
+  flex: none;
+  border-left: 1px solid #ffffff1f;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding-top: 6px;
+  gap: 2px;
+}
+.ff-rail button {
+  width: 30px;
+  height: 28px;
+}
+.ff-page {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  container-type: inline-size;
+}
+.ff-start {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+  color: #ffffff69;
+  font-size: 14px;
+  font-weight: 300;
+  padding: 0 12px 32px;
+  overflow: auto;
+}
+.ff-welcome {
+  font-family:
+    "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", SimSun,
+    serif;
+  font-weight: 400;
+  font-size: calc(50px * var(--intro-size));
+  line-height: 1.2;
+  transform: skew(-11deg);
+  color: #fff;
+  margin-bottom: 17px;
+  letter-spacing: 0.01em;
+}
+.ff-launch {
+  gap: 10px;
+  justify-content: center;
+  margin-top: 44px;
+  flex-wrap: wrap;
+}
+.ff-launch button {
+  height: 34px;
+  min-width: 120px;
+  border-radius: 18px;
+  border: 1px solid #ffffff4a;
+  background: #ffffff08;
+  color: #ffffff85;
+  padding: 0 24px;
+  gap: 8px;
+  font-weight: 500;
+}
+.ff-launch button:not(:disabled):hover {
+  border-color: #ffffff85;
+  color: #fff;
+  transform: translateY(-1px);
+}
+.ff-bottom {
+  position: absolute;
+  right: 14px;
+  bottom: 8px;
+  gap: 8px;
+  z-index: 2;
+}
+.ff-bottom > div {
+  border: 1px solid #ffffff10;
+  border-radius: 24px;
+  background: #1c1c1c;
+  height: 28px;
+  padding: 0 8px;
+  gap: 2px;
+}
+.ff-bottom button {
+  height: 22px;
+  padding: 0;
+  min-width: 24px;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 600;
+}
+.ff-bottom button[aria-label="重设缩放"] {
+  min-width: 30px;
+}
+.ff-bottom button:disabled {
+  opacity: 0.28;
+}
+.ff-pop,
+.ff-tree {
+  position: absolute;
+  background: #1c2020;
+  z-index: 11;
+  box-shadow: 0 14px 38px #0009;
+  border: 1px solid #ffffff21;
+  border-radius: 12px;
+  padding: 5px;
+  max-height: min(340px, 54dvh);
+  overflow: auto;
+}
+.ff-pop {
+  min-width: 142px;
+}
+.ff-pop button,
+.ff-tree button {
+  display: flex;
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+  color: #ededed;
+  padding: 6px 10px;
+  gap: 9px;
+  height: 32px;
+  font-weight: 400;
+}
+.ff-pop button svg {
+  width: 15px;
+}
+.ff-pop small {
+  display: block;
+  padding: 6px;
+  color: #acacac;
+  font-size: 12px;
+}
+.ff-dropdown {
+  position: relative;
+}
+.ff-dropdown .ff-pop {
+  right: 0;
+  top: calc(100% + 4px);
+}
+.ff-compose .ff-pop {
+  bottom: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  max-height: min(37dvh, 305px);
+}
+.ff-chat .ff-history {
+  left: 10px;
+  right: 10px;
+  top: 39px;
+}
+.ff-tree {
+  inset: 0 0 0 auto;
+  width: min(245px, 90%);
+  border-radius: 0;
+  max-height: none;
+  border: 0;
+  border-left: 1px solid #ffffff22;
+}
+.ff-tree .ff-strip {
+  padding: 0 5px 0 10px;
+  margin-bottom: 6px;
+}
+.ff-tree .ff-strip button {
+  width: 32px;
+}
+.ff-tree button.ff-indent {
+  padding-left: 30px;
+}
+.ff-search {
+  padding: 4px 12px;
+  gap: 6px;
+  background: #111817;
+  border-bottom: 1px solid var(--edge);
+}
+.ff-search input {
+  background: none;
+  border: 0;
+  padding: 4px;
+  font-size: 13px;
+}
+.ff-browser {
+  overflow: auto;
+  height: 100%;
+  padding: 8px 16px 52px;
+}
+.ff-group {
+  padding: 6px 0;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+.ff-group button {
+  color: #ccc;
+  max-width: 64%;
+  height: 30px;
+}
+.ff-group button:first-child {
+  color: #fff;
+}
+.ff-set {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.ff-file {
+  border-radius: 10px;
+  gap: 12px;
+  min-width: 0;
+  border: 1px solid transparent;
+  padding: 8px;
+  cursor: pointer;
+}
+.ff-file:hover {
+  background: #ffffff0a;
+}
+.ff-file.picked,
+.ff-track button.on {
+  background: #ffffff0e;
+  border-color: #ffffff38;
+}
+.ff-file > svg {
+  color: #ffffff40;
+  cursor: grab;
+}
+.ff-mini,
+.ff-track button,
+.ff-inspect {
+  background: #15191b;
+  position: relative;
+  overflow: hidden;
+}
+.ff-file button.ff-mini,
+.ff-track button {
+  padding: 0;
+  flex: none;
+  border-radius: 6px;
+}
+.ff-file button.ff-mini {
+  width: min(var(--preview), 30%);
+  aspect-ratio: 16/9;
+}
+.ff-mini :is(img, video),
+.ff-track :is(img, video) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.ff-mini time,
+.ff-track span {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 1px 4px;
+  font-size: 10px;
+  background: #000a;
+  border-radius: 4px;
+}
+.ff-mini .noimage,
+.ff-track .noimage {
+  font-size: 0;
+  gap: 0;
+}
+.ff-mini .noimage svg,
+.ff-track .noimage svg {
+  width: 22px;
+}
+.ff-description {
+  min-width: 0;
+  flex: 1;
+}
+.ff-description strong,
+.ff-description small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ff-description strong {
+  font-size: 13px;
+}
+.ff-description small {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #ffffff85;
+}
+.ff-rowtools {
+  gap: 2px;
+  color: #ffffff82;
+}
+.grid .ff-set {
+  gap: 9px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card)), 1fr));
+}
+.grid .ff-file {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.grid .ff-file .ff-mini {
+  width: 100%;
+}
+.grid .ff-description small {
+  display: none;
+}
+.grid .ff-rowtools button {
+  padding: 2px;
+}
+.ff-inspect :is(img, video, audio) {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  max-height: 70dvh;
+}
+.ff-timeline {
+  background: #101414;
+  flex: none;
+  border-top: 1px solid var(--edge);
+}
+.ff-timeline .ff-strip input {
+  width: 54px;
+  padding: 2px 3px;
+  font-size: 12px;
+  text-align: center;
+}
+.ff-track {
+  display: flex;
+  gap: 4px;
+  padding: 10px 12px 14px;
+  overflow-x: auto;
+}
+.ff-track button {
+  height: 62px;
+  border: 1px solid #ffffff21;
+  min-width: 38px;
+}
+.ff-track button.on {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+.ff-page .canvas {
+  width: 100%;
+  height: 100%;
+  background-color: #0b0e0f;
+  background-image: radial-gradient(#292c2e 1px, transparent 1px);
+}
+.ff-page .scenes {
+  left: 12px;
+  top: 12px;
+  gap: 6px;
+}
+.ff-page .scenes button {
+  font-size: 12px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 9px;
+  width: auto;
+  background: #1b1f20;
+  border-color: #ffffff26;
+}
+.ff-page .bar {
+  background: #1b1f20;
+  border-radius: 12px;
+  padding: 4px 6px;
+  gap: 2px;
+  border: 1px solid #ffffff21;
+  height: 36px;
+  bottom: 12px;
+}
+.ff-page .bar button {
+  font-size: 12px;
+  height: 26px;
+  min-width: 26px;
+  padding: 0 6px;
+  gap: 3px;
+  border-radius: 7px;
+}
+.ff-page .bar svg {
+  width: 15px;
+  height: 15px;
+}
+.ff-page .dock {
+  left: 12px;
+  transform: none;
+}
+.ff-page .bar em {
+  margin: 0 4px;
+  height: 16px;
+}
+.ff-page .zoom {
+  right: 12px;
+}
+.ff-page article button {
+  min-height: 30px;
+}
+.studio > aside {
+  left: 12px;
+  top: 65px;
+  bottom: 12px;
+  border-radius: 16px;
+  max-width: calc(100vw - 24px);
+}
+@container (max-width:690px) {
+  .ff-launch {
+    max-width: 400px;
+    gap: 8px;
+    margin-top: 32px;
+  }
+  .ff-launch button {
+    width: 155px;
+    padding: 0 10px;
+  }
+  .ff-page .dock button span {
+    display: none;
+  }
+}
+@container (max-width:440px) {
+  .ff-start {
+    font-size: 12px;
+  }
+  .ff-welcome {
+    font-size: calc(38px * var(--intro-size));
+  }
+  .ff-launch {
+    max-width: 320px;
+  }
+  .ff-launch button {
+    width: 130px;
+    padding: 0 3px;
+  }
+  .ff-page .zoom {
+    bottom: 56px;
+  }
+  .ff-file {
+    gap: 6px;
+    padding: 5px;
+  }
+  .ff-file > svg {
+    display: none;
+  }
+  .ff-browser {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 1170px) {
+  .ff-head {
+    padding: 0 10px;
+  }
+  .ff-divider {
+    margin: 0 5px;
+  }
+  .ff-head .ff-name {
+    max-width: 14vw;
+  }
+  .ff-user .ff-pool small,
+  .ff-user span {
+    display: none;
+  }
+  .ff-head .ff-user {
+    gap: 0;
+  }
+  .ff-head .ff-user button {
+    padding: 2px;
+  }
+  .ff-views {
+    gap: 4px;
+  }
+  .ff-head .ff-views button {
+    padding: 0 7px;
+  }
+  .ff-grouped button + button:before {
+    display: none;
+  }
+  .ff-chat-wrap {
+    width: clamp(264px, var(--chat-width), 32vw);
+  }
+  .ff-compose-tools {
+    gap: 2px;
+  }
+  .ff-compose-tools button {
+    padding: 0 2px;
+    font-size: 11px;
+    gap: 3px;
+  }
+  .ff-compose {
+    margin: 0 8px 8px;
+    padding: 9px;
+  }
+}
+@media (max-width: 1000px) {
+  .ff-views span,
+  .ff-export span,
+  .ff-user .ff-pool {
+    font-size: 0;
+    gap: 0;
+  }
+  .ff-views button span {
+    display: none;
+  }
+  .ff-head .ff-views button {
+    width: 32px;
+    padding: 0;
+  }
+  .ff-head .ff-export {
+    padding: 0 7px;
+    min-width: 36px;
+  }
+  .ff-columns {
+    padding-inline: 7px;
+  }
+  .ff-projects {
+    flex-basis: 144px;
+  }
+}
+@media (max-width: 850px) {
+  .ff-head {
+    height: 54px;
+    gap: 4px;
+  }
+  .ff-columns {
+    padding-bottom: 7px;
+  }
+  .ff-chat-wrap,
+  .ff-projects {
+    position: absolute;
+    z-index: 9;
+    inset: 0 auto 7px 7px;
+    width: min(360px, 92%);
+    background: #111414;
+    border-radius: 16px;
+  }
+  .ff-projects {
+    width: min(260px, 85%);
+  }
+  .ff-projects .ff-extra {
+    opacity: 1 !important;
+  }
+  .ff-veil {
+    position: absolute;
+    background: #0009;
+    inset: 0;
+    z-index: 8;
+  }
+  .ff-resize,
+  .ff-views > button:first-child {
+    display: none;
+  }
+  .ff-face {
+    margin-left: 6px;
+  }
+  .ff-head .ff-name {
+    max-width: 22vw;
+  }
+  .ff-banner {
+    font-size: 13px;
+    height: 38px;
+    padding: 0 34px 0 12px;
+  }
+  .ff-banner button:first-of-type {
+    min-width: 86px;
+    font-size: 12px;
+    margin: 0;
+    gap: 4px;
+  }
+  .ff-banner button:last-of-type {
+    right: 5px;
+    top: 7px;
+  }
+  .ff-rail {
+    width: 33px;
+  }
+  .ff-rail button {
+    width: 28px;
+  }
+  .ff-timeline .ff-strip {
+    padding: 0 5px;
+  }
+}
+@media (max-width: 655px) {
+  .ff-head {
+    flex-wrap: wrap;
+    height: 88px;
+    gap: 4px 6px;
+    padding: 5px 9px 9px;
+    align-content: center;
+  }
+  .ff-head .ff-name {
+    max-width: 32vw;
+    padding: 0 2px;
+  }
+  .ff-head .ff-views {
+    order: 10;
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .ff-head .ff-views button span {
+    display: inline;
+    font-size: 11px;
+  }
+  .ff-head .ff-views button {
+    width: auto;
+    gap: 3px;
+    padding: 0 6px;
+  }
+  .ff-head .ff-export {
+    order: 0;
+  }
+  .ff-head .ff-divider,
+  .ff-user button.ff-speaker,
+  .ff-star {
+    display: none;
+  }
+  .ff-head .ff-user .ff-pool {
+    font-size: 0;
+  }
+  .ff-head .ff-avatar {
+    margin: 0;
+  }
+  .ff-banner {
+    font-size: 11px;
+  }
+  .ff-banner strong {
+    letter-spacing: 0;
+    font-weight: 500;
+  }
+  .ff-banner button:first-of-type {
+    min-width: 74px;
+    font-size: 11px;
+  }
+  .ff-start {
+    padding: 0 10px 24px;
+  }
+  .ff-filezone .ff-strip {
+    gap: 1px;
+    padding: 0 5px 0 10px;
+  }
+  .ff-strip button {
+    width: 24px;
+  }
+  .ff-timeline .ff-strip input {
+    width: 38px;
+  }
+  .ff-rail {
+    width: 30px;
+  }
+}
+@media (max-width: 375px) {
+  .ff-head .ff-views button {
+    padding: 0 4px;
+  }
+  .ff-head .ff-views button:last-child > span {
+    display: none;
+  }
+  .ff-head .ff-name {
+    max-width: 23vw;
+  }
+  .ff-start .ff-launch button {
+    min-width: 103px;
+    width: 110px;
+  }
+}
+@media (max-height: 535px) {
+  .ff-banner,
+  .ff-chat .ff-up {
+    display: none;
+  }
+  .ff-start {
+    padding-block: 14px 44px;
+    justify-content: safe center;
+  }
+  .ff-launch {
+    margin-top: 12px;
+  }
+  .ff-welcome {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  .ff-compose {
+    height: 97px;
+  }
+}
+
+.ff-limits {
+  margin-left: 12px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+}
+.ff-limits b {
+  background: #07153559;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+}
+.ff-work {
+  -webkit-font-smoothing: antialiased;
+}
+.ff-work .ff-start {
+  color: #ffffff70;
+}
+.ff-work .ff-start button {
+  color: #ffffff91;
+}
+.ff-work .ff-strip > strong {
+  font-weight: 500;
+}
+.ff-work .ff-user button[aria-label="已保存"] span {
+  display: none;
+}
+.ff-head .ff-mark {
+  filter: blur(0.8px);
+}
+.ff-compose textarea {
+  font-weight: 400;
+}
+.ff-work .ff-chat-wrap[hidden] {
+  display: none;
+}
+.ff-work .ff-panel {
+  border-color: #ffffff35;
+}
+.ff-work .ff-rail {
+  border-color: #ffffff24;
+}
+@media (max-width: 850px) {
+  .ff-limits {
+    display: none;
+  }
+}
+@media (min-width: 851px) and (max-width: 940px) {
+  .ff-columns .ff-projects {
+    flex-basis: 126px;
+  }
+  .ff-items {
+    padding-left: 8px;
+  }
+  .ff-projects .ff-strip {
+    padding-inline: 5px;
+    gap: 0;
+  }
+  .ff-projects .ff-strip button {
+    width: 21px;
+  }
+}
+@container (max-width:520px) {
+  .ff-page .zoom {
+    bottom: 56px;
+  }
+}
+@container (max-width:315px) {
+  .ff-launch {
+    gap: 6px;
+  }
+  .ff-launch button {
+    width: 110px;
+    min-width: 110px;
+  }
+}
+/* Keep connection handles reachable when another shot overlaps a card edge. */
+.ff-page .canvas .port {
+  z-index: 4;
+  transform: scale(var(--handle-size, 1));
+  transform-origin: center;
+}
+.ff-page .canvas .port:hover {
+  background: var(--mint);
+}
+
+.ff-head .ff-user button[aria-label="只读"] span {
+  display: inline;
+  color: #e9cc8c;
+}
+.ff-head .ff-user button[aria-label="保存中"] span {
+  display: none;
+}
+.ff-projects button.ff-extra:focus-visible {
+  opacity: 1;
+}
+.ff-page .canvas .port {
+  touch-action: none;
+}
+
+.ff-lewitt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 12;
+  pointer-events: none;
+  background: #f2eee3;
+}
+.ff-lewitt-full {
+  position: fixed;
+  z-index: 100;
+}

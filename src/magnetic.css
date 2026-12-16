@@ -1,0 +1,101 @@
+/* Keep the native focus outline and the toolbar's existing transform. */
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition:
+      background-color 150ms,
+      color 140ms,
+      box-shadow 220ms,
+      translate 325ms cubic-bezier(0.2, 1.55, 0.37, 1),
+      scale 240ms cubic-bezier(0.2, 1.5, 0.37, 1);
+  }
+  button[data-ff-pull]:enabled {
+    translate: var(--pull-x, 0) var(--pull-y, 0);
+    transition-duration: 140ms, 120ms, 155ms, 115ms, 210ms;
+    box-shadow: 0 0 13px #3d63ff30;
+  }
+  /* Switch foreground and surface together so contrast never crosses zero. */
+  button:is(
+    .primary,
+    .ff-launch button,
+    .ff-export,
+    .ff-banner button:first-of-type
+  ) {
+    transition-property: box-shadow, translate, scale;
+    transition-duration: 220ms, 325ms, 240ms;
+    transition-timing-function:
+      ease, cubic-bezier(0.2, 1.55, 0.37, 1), cubic-bezier(0.2, 1.5, 0.37, 1);
+  }
+  #root button[data-ff-pull="main"]:enabled:hover {
+    transition-duration: 155ms, 115ms, 210ms;
+    background: #f4f4f5;
+    color: #09090b;
+    border-color: #f4f4f5;
+    scale: 1.025;
+    box-shadow:
+      0 0 18px #3d63ff40,
+      0 4px 36px #3d63ff24;
+  }
+  #root button[data-ff-pull]:enabled:active {
+    scale: 0.95;
+    transition-duration: 70ms;
+  }
+  :where(button[data-ff-hit]) {
+    position: relative;
+    isolation: isolate;
+  }
+  button[data-ff-hit] {
+    animation: ff-magnet-spring 510ms both;
+    --click-glow: 14px;
+  }
+  button[data-ff-hit="main"] {
+    --click-glow: 30px;
+  }
+  button[data-ff-hit]:not(.ff-plus)::after,
+  button.ff-plus[data-ff-hit]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: #3d63ff;
+    animation: ff-magnet-fill 510ms both;
+  }
+}
+@keyframes ff-magnet-fill {
+  0% {
+    clip-path: circle(0 at var(--hit-x) var(--hit-y));
+  }
+  25%,
+  100% {
+    clip-path: circle(145% at var(--hit-x) var(--hit-y));
+  }
+  0%,
+  63% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ff-magnet-spring {
+  0% {
+    scale: 0.965;
+  }
+  16% {
+    scale: 0.935;
+  }
+  41% {
+    scale: 1.038;
+  }
+  65% {
+    scale: 0.993;
+  }
+  15%,
+  63% {
+    color: white;
+    box-shadow:
+      0 0 var(--click-glow) #3d63ff91,
+      0 0 5px #3d63ff66;
+  }
+}

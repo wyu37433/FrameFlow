@@ -1,0 +1,142 @@
+.gw {
+  font-size: 14px;
+  min-width: 0;
+  line-height: 1.6;
+  color: #dbe2e3;
+}
+.gw-title,
+.gw-flex,
+.gw-ok,
+.gw-types {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.gw-title {
+  margin: 6px 0 14px;
+  flex-wrap: wrap;
+}
+.gw-title svg,
+.gw-ok {
+  color: var(--mint);
+}
+.gw-title strong {
+  color: #fff;
+  font-weight: 600;
+}
+.gw-title span {
+  color: var(--muted);
+  font:
+    12px ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.gw-box,
+.gw-result {
+  padding: 14px;
+  background: #111518;
+  border: 1px solid #343a3f;
+  border-radius: 12px;
+}
+.gw-box,
+.gw fieldset,
+.gw-result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gw small,
+.db-panel .gw small {
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: normal;
+  color: #aeb7bc;
+}
+.gw-flex button {
+  flex: none;
+}
+.gw .gw-flex input,
+.gw .gw-flex select {
+  flex: 1;
+  min-width: 0;
+}
+.gw button,
+.gw .gw-flex button {
+  font-size: 13px;
+  min-height: 34px;
+  padding: 0 12px;
+}
+.gw-ok {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.gw-types {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.gw-types button[aria-pressed="true"] {
+  color: var(--mint);
+  background: #21352f;
+}
+.gw-submit {
+  justify-content: space-between;
+}
+.gw-result {
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.gw-result ol {
+  padding-left: 20px;
+  margin: 0;
+}
+.gw-result li {
+  margin: 0 0 12px;
+}
+.gw-result b {
+  color: #fff;
+}
+.gw-result button {
+  align-self: flex-start;
+}
+.gw-error {
+  color: #ffc3ac;
+  background: #392521;
+  border-radius: 9px;
+  padding: 9px 12px;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+.gw-text {
+  white-space: pre-wrap;
+  user-select: text;
+}
+.db-panel .gw-area {
+  overflow: auto;
+  padding: 2px 4px 18px 0;
+}
+.db-panel .gw textarea {
+  resize: vertical;
+  min-height: 110px;
+  background: #101417;
+}
+@media (max-width: 650px) {
+  .db-panel .db-tabs button {
+    font-size: 12px;
+    padding: 0 5px;
+  }
+  .db-panel .gw-area {
+    overflow: visible;
+  }
+  .gw-types button,
+  .db-panel .gw-types button {
+    padding: 0 7px;
+    font-size: 12px;
+  }
+  .gw-submit {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .gw-box {
+    padding: 10px;
+  }
+}

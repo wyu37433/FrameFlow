@@ -1,0 +1,41 @@
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: frameflow
+      MYSQL_USER: frameflow
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h127.0.0.1 -u$$MYSQL_USER -D frameflow -e 'SELECT 1'"]
+      interval: 5s
+      timeout: 4s
+      retries: 40
+  studio:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PORT:-4831}:4831"
+    environment:
+      DB_HOST: mysql
+      DB_USER: frameflow
+      DB_NAME: frameflow
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      SECURE_COOKIE: ${SECURE_COOKIE:-0}
+      REGISTRATION_CODE: ${REGISTRATION_CODE:?Set REGISTRATION_CODE in .env}
+      ALLOW_SHARED_KEYS: ${ALLOW_SHARED_KEYS:-0}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      SILICONFLOW_API_KEY: ${SILICONFLOW_API_KEY:-}
+      SILICONFLOW_TEXT_MODEL: ${SILICONFLOW_TEXT_MODEL:-Qwen/Qwen3-8B}
+      SILICONFLOW_IMAGE_MODEL: ${SILICONFLOW_IMAGE_MODEL:-Qwen/Qwen-Image}
+    volumes:
+      - media:/studio/uploads
+volumes:
+  database:
+  media:

@@ -1,0 +1,229 @@
+.ff-browser,
+.library,
+.ff-file[data-pick],
+.item[data-pick] {
+  position: relative;
+}
+.canvas:not(.hand) .surface {
+  cursor: crosshair;
+}
+.ff-page .ff-browser {
+  padding-bottom: 112px;
+}
+.library {
+  padding: 8px;
+  margin-inline: -8px;
+  user-select: none;
+}
+.ff-marquee {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+  border: 1px solid #7e98ff;
+  border-radius: 3px;
+  background: rgb(74 104 255 / 17%);
+  box-shadow:
+    0 0 12px #4662ff1a,
+    inset 0 0 18px #4963ff13;
+}
+.ff-file[data-marked],
+.library .item[data-marked],
+.canvas article[data-marked] {
+  border-color: #6382ff;
+  background: #20284a;
+  box-shadow:
+    0 0 0 1px #6482ff,
+    0 0 16px #4361ff4d;
+}
+.canvas article[data-marked] {
+  z-index: 2;
+}
+.canvas article[data-marked] .port {
+  border-color: #819aff;
+}
+.library .item {
+  border-radius: 9px;
+}
+.library .item[data-marked] {
+  outline: 1px solid #6782ff;
+  outline-offset: 4px;
+}
+[data-marked] :is(.frame, .ff-mini, .media)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #385aff27;
+  pointer-events: none;
+}
+.library .item .media {
+  position: relative;
+}
+.studio [data-pick] button.ff-pick {
+  position: absolute;
+  z-index: 3;
+  top: 9px;
+  right: 9px;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.25px solid #e4ebffab;
+  background: #0b0e1f87;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 1px 5px #05070e5c;
+  display: grid;
+  place-items: center;
+}
+.studio .grid [data-pick] button.ff-pick {
+  top: 16px;
+  right: 16px;
+}
+.studio .list [data-pick] button.ff-pick {
+  position: relative;
+  top: auto;
+  right: auto;
+  flex: none;
+}
+.studio article[data-pick] button.ff-pick {
+  transform: scale(var(--pick-scale));
+  transform-origin: top right;
+  top: 12px;
+  right: 12px;
+}
+.studio [data-pick] button.ff-pick svg {
+  opacity: 0;
+  stroke-width: 3;
+  width: 13px;
+  height: 13px;
+}
+.studio [data-pick] button.ff-pick:hover {
+  background: #25356e;
+  border-color: #fff;
+}
+.studio [data-marked] button.ff-pick {
+  background: #4364ff;
+  border-color: #839aff;
+  box-shadow: 0 0 9px #395dffb0;
+}
+.studio [data-marked] button.ff-pick svg {
+  opacity: 1;
+}
+.ff-batch {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  z-index: 6;
+  max-width: calc(100% - 12px);
+  padding: 5px 7px;
+  background: #151823f5;
+  border: 1px solid #ffffff26;
+  border-radius: 13px;
+  color: #eff2ff;
+  box-shadow: 0 6px 24px #0007;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.ff-batch span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 6px 0 2px;
+}
+.ff-batch b {
+  font: 600 12px/20px system-ui;
+  min-width: 21px;
+  padding: 0 4px;
+  text-align: center;
+  border-radius: 6px;
+  background: #4161f7;
+  box-shadow: 0 0 10px #3d63ff50;
+}
+.studio .ff-batch button {
+  min-height: 28px;
+  padding: 0 7px;
+  font-size: 12px;
+  gap: 5px;
+}
+.ff-batch button svg {
+  width: 15px;
+  height: 15px;
+}
+.studio .ff-batch button:hover {
+  background: #ffffff14;
+}
+.studio .ff-batch button[aria-label="删除选中分镜"]:hover {
+  color: #ff9595;
+}
+aside .ff-batch {
+  position: sticky;
+  left: auto;
+  bottom: 0;
+  transform: none;
+  margin: 10px auto 0;
+  max-width: 100%;
+  width: fit-content;
+}
+@container (max-width:520px) {
+  .canvas .ff-batch {
+    bottom: auto;
+    top: 57px;
+  }
+  .studio .ff-batch button {
+    padding: 0 5px;
+    min-width: 25px;
+  }
+  .ff-batch button:has(svg:not(:only-child)) {
+    gap: 2px;
+  }
+}
+@container (max-width:355px) {
+  .ff-batch
+    button:is(
+      [aria-label="复制选中分镜"],
+      [aria-label="批量引用"],
+      [aria-label="删除选中分镜"],
+      [aria-label="素材转分镜"]
+    )
+    svg {
+    display: none;
+  }
+  .ff-batch {
+    gap: 1px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ff-batch {
+    animation: ff-picked-show 0.19s cubic-bezier(0.2, 0.78, 0.33, 1.1);
+  }
+  [data-marked] .ff-pick svg {
+    animation: ff-check-show 0.18s ease-out;
+  }
+  [data-pick] {
+    transition:
+      box-shadow 0.13s,
+      border-color 0.13s;
+  }
+}
+@keyframes ff-picked-show {
+  from {
+    opacity: 0;
+    translate: 0 7px;
+  }
+}
+@keyframes ff-check-show {
+  from {
+    opacity: 0.1;
+    scale: 0.5;
+  }
+  70% {
+    scale: 1.16;
+  }
+}

@@ -1,0 +1,6 @@
+*
+!src/
+!public/
+!index.html
+!server/
+!package*.json
